@@ -1,329 +1,726 @@
-# AppSec Platform - Frontend Application
+<div align="center">
 
-A modern, responsive React application for comprehensive application security management and vulnerability tracking.
+# 🎨 AppSec Platform - Frontend
 
-## 🎯 Overview
+**Interfaz Moderna para Gestión Integral de Ciberseguridad Aplicativa**
 
-The AppSec Platform Frontend is a full-featured SPA (Single Page Application) built with Next.js 14 that provides intuitive interfaces for:
+[![React](https://img.shields.io/badge/React-18.3+-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-14.2+-000000?style=flat-square&logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5+-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4+-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?style=flat-square&logo=docker)](https://www.docker.com)
+[![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
-- **Dashboard Analytics** - Real-time security KPIs and metrics visualization
-- **Vulnerability Management** - Browse, filter, and manage vulnerabilities
-- **Compliance Tracking** - Monitor compliance status and requirements
-- **Team Management** - User roles, permissions, and team organization
-- **Admin Panel** - System configuration and user administration
-- **Advanced Search** - OmniSearch capabilities across the entire platform
-- **Reporting** - Generate and export security reports
-- **Dark Mode** - Full dark/light theme support
+[🌐 Inicio Rápido](#-quick-start) • [📚 Documentación](#-documentación) • [🛠 Desarrollo](#-desarrollo) • [🤝 Contribuir](#-contributing)
 
-## 🛠 Tech Stack
+</div>
 
-| Component | Technology | Version |
-|-----------|-----------|---------|
-| **Framework** | Next.js | 14.2.0 |
-| **Language** | TypeScript | 5.5+ |
-| **Styling** | Tailwind CSS | 3.4+ |
-| **UI Components** | Shadcn UI | Latest |
-| **State Management** | TanStack Query | 5.96+ |
-| **HTTP Client** | Axios | 1.7+ |
-| **Form Handling** | React Hook Form | 7.53+ |
-| **Validation** | Zod | 4.3+ |
-| **Icons** | Lucide React | 0.400+ |
-| **Testing** | Vitest / Playwright | Latest |
-| **Code Quality** | ESLint / TypeScript | Latest |
+---
 
-## 📋 Prerequisites
+## 📋 Descripción
 
-- Node.js 20.x or higher
-- npm or yarn package manager
-- Backend API running (http://localhost:8000)
-- Git
+Aplicación web moderna SPA (Single Page Application) construida con **Next.js 14** y **React 18** para la gestión integral de seguridad de aplicaciones. Interfaz intuitiva y responsiva que proporciona:
+
+- 📊 **Dashboards Avanzados** - 9+ dashboards con visualizaciones en tiempo real
+- 🔍 **Búsqueda Omnipresente** - OmniSearch para encontrar cualquier cosa al instante
+- 🔐 **Gestión de Vulnerabilidades** - Interfaz completa para triage y tracking
+- ✅ **Control de Cumplimiento** - Monitoreo de estándares y regulaciones
+- 👥 **Administración de Equipos** - Gestión de usuarios y permisos
+- 📄 **Reportes Dinámicos** - Generación y exportación de reportes
+- 🌗 **Dark Mode** - Soporte completo de tema oscuro/claro
+- 📱 **Diseño Responsivo** - Funciona perfectamente en móvil, tablet y desktop
+
+---
+
+## 🛠 Stack Tecnológico
+
+### Frontend Framework
+| Componente | Tecnología | Versión | Descripción |
+|-----------|-----------|---------|------------|
+| **Framework** | Next.js | 14.2.0 | React framework con SSR/SSG |
+| **Runtime** | React | 18.3.0 | Librería de UI con hooks |
+| **Lenguaje** | TypeScript | 5.5+ | Tipado estático y seguridad |
+| **Styling** | Tailwind CSS | 3.4+ | Utilidades CSS para diseño |
+
+### UI & Components
+| Componente | Tecnología | Versión | Descripción |
+|-----------|-----------|---------|------------|
+| **UI Kit** | Shadcn UI | Latest | Componentes accesibles y hermosos |
+| **Base UI** | Radix UI | Latest | Primitivos sin estilo y accesibles |
+| **Iconos** | Lucide React | 0.400+ | Iconos SVG de alta calidad |
+| **Animaciones** | Framer Motion | 12.38+ | Animaciones y transiciones |
+
+### State Management & Data
+| Componente | Tecnología | Versión | Descripción |
+|-----------|-----------|---------|------------|
+| **Server State** | TanStack Query | 5.96+ | Caché y sincronización de servidor |
+| **HTTP Client** | Axios | 1.7+ | Cliente HTTP basado en promesas |
+| **Forms** | React Hook Form | 7.53+ | Formas eficientes sin dependencias |
+| **Validación** | Zod | 4.3+ | TypeScript-first validación |
+
+### Utilidades
+| Componente | Tecnología | Descripción |
+|-----------|-----------|------------|
+| **Gráficos** | Recharts | Gráficos React componibles |
+| **Tabla Dinámica** | React Grid Layout | Layout de grillas personalizable |
+| **Exportación** | ExcelJS | Generación de Excel |
+| **Notificaciones** | Sonner | Toast notifications |
+| **Temas** | Next Themes | Gestión de temas claro/oscuro |
+
+### Testing & Quality
+| Componente | Tecnología | Descripción |
+|-----------|-----------|------------|
+| **Unit Tests** | Vitest | Testing rápido y moderno |
+| **E2E Testing** | Playwright | Testing de navegador automatizado |
+| **Linting** | ESLint | Análisis estático de código |
+| **Formateo** | Prettier | Formateador de código |
+
+---
+
+## 📋 Requisitos Previos
+
+- **Node.js** 20.x o superior
+- **npm** 10.x o superior (o yarn/pnpm)
+- **Backend API** corriendo en http://localhost:8000
+- **Git** para control de versiones
+
+### Verificar Versiones
+
+```bash
+node --version    # v20.x o superior
+npm --version     # 10.x o superior
+```
+
+---
 
 ## 🚀 Quick Start
 
-### Using Docker (Recommended)
+### Opción 1: Con Docker (Recomendado ⭐)
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/appsec-platform-frontend.git
+# 1. Clonar repositorio
+git clone https://github.com/pabsalas14/appsec-platform-frontend.git
 cd appsec-platform-frontend
 
-# Build the Docker image
-docker build -t appsec-platform-frontend:latest .
+# 2. Construir imagen Docker
+docker build -t appsec-frontend:latest .
 
-# Run the container
+# 3. Ejecutar contenedor
 docker run -d \
   --name appsec-frontend \
   -p 3000:3000 \
   -e NEXT_PUBLIC_API_URL=http://localhost:8000 \
-  appsec-platform-frontend:latest
+  appsec-frontend:latest
 
-# Access the application
+# 4. Acceder a la aplicación
 open http://localhost:3000
 ```
 
-### Local Development Setup
+### Opción 2: Desarrollo Local
 
 ```bash
-# 1. Install dependencies
+# 1. Instalar dependencias
 npm install
 
-# 2. Create environment file
+# 2. Crear archivo .env.local
 cp .env.example .env.local
 
-# 3. Configure API endpoint (ensure backend is running)
-# Edit .env.local:
+# 3. Editar .env.local (asegurar que backend está en puerto 8000)
 # NEXT_PUBLIC_API_URL=http://localhost:8000
 
-# 4. Generate API types from OpenAPI schema
+# 4. Generar tipos desde OpenAPI (opcional pero recomendado)
 npm run types:gen
 
-# 5. Start development server with Turbo
+# 5. Iniciar servidor de desarrollo
 npm run dev
 
-# 6. Open in browser
+# 6. Abrir en navegador
 open http://localhost:3000
 ```
 
-## 📁 Project Structure
+La aplicación estará disponible en: **http://localhost:3000**
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```
 frontend/
 ├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── page.tsx           # Home page
-│   │   ├── layout.tsx         # Root layout
-│   │   ├── dashboards/        # Dashboard pages
-│   │   ├── modules/           # Module pages
-│   │   ├── admin/             # Admin pages
-│   │   └── api/               # API routes
-│   ├── components/
-│   │   ├── common/            # Reusable components (Header, Footer, etc.)
-│   │   ├── modules/           # Module-specific components
-│   │   ├── dashboards/        # Dashboard components
-│   │   └── ui/                # Shadcn UI components
-│   ├── hooks/                 # Custom React hooks
-│   ├── lib/                   # Utility functions
-│   ├── services/              # API client services
-│   ├── types/                 # TypeScript type definitions
-│   │   ├── api.ts            # Generated OpenAPI types
-│   │   ├── index.ts          # Custom types
+│   ├── app/                          # 🎯 Next.js App Router
+│   │   ├── page.tsx                 # Página principal
+│   │   ├── layout.tsx               # Layout raíz
+│   │   ├── (auth)/                  # Grupo de rutas privadas
+│   │   │   ├── page.tsx             # Dashboard principal
+│   │   │   ├── login/
+│   │   │   ├── register/
+│   │   │   └── layout.tsx
+│   │   ├── dashboards/              # Páginas de dashboards
+│   │   │   ├── executive/
+│   │   │   ├── team/
+│   │   │   ├── compliance/
+│   │   │   └── analytics/
+│   │   ├── modules/                 # Páginas de módulos
+│   │   │   ├── vulnerabilities/
+│   │   │   ├── compliance/
+│   │   │   ├── initiatives/
+│   │   │   └── ...
+│   │   ├── admin/                   # Panel administrativo
+│   │   │   ├── users/
+│   │   │   ├── settings/
+│   │   │   └── ...
+│   │   └── api/                     # API routes (opcional)
+│   │
+│   ├── components/                  # 🎨 Componentes React
+│   │   ├── common/                  # Componentes reutilizables
+│   │   │   ├── Header.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── Navigation.tsx
+│   │   │   └── Footer.tsx
+│   │   ├── modules/                 # Componentes por módulo
+│   │   │   ├── VulnerabilityCard.tsx
+│   │   │   ├── ComplianceStatus.tsx
+│   │   │   └── ...
+│   │   ├── dashboards/              # Componentes de dashboards
+│   │   │   ├── KPICard.tsx
+│   │   │   ├── VulnerabilityChart.tsx
+│   │   │   └── ...
+│   │   └── ui/                      # Shadcn UI components
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── dialog.tsx
+│   │       └── ...
+│   │
+│   ├── hooks/                       # 🪝 Custom React Hooks
+│   │   ├── useVulnerabilities.ts
+│   │   ├── useAuth.ts
+│   │   ├── useDashboard.ts
 │   │   └── ...
-│   ├── styles/                # Global styles
-│   └── config/                # App configuration
-├── __tests__/                 # Unit tests
-├── e2e/                       # End-to-end tests (Playwright)
-├── public/                    # Static assets
-├── package.json              # Dependencies and scripts
-├── tsconfig.json             # TypeScript configuration
-├── tailwind.config.js        # Tailwind CSS configuration
-├── next.config.js            # Next.js configuration
-└── .env.example              # Environment variables template
+│   │
+│   ├── lib/                         # 🛠 Funciones de utilidad
+│   │   ├── utils.ts                 # Utilidades (cn, etc)
+│   │   ├── api-client.ts            # Cliente HTTP
+│   │   ├── validators.ts            # Validadores Zod
+│   │   └── helpers.ts
+│   │
+│   ├── services/                    # 📡 Servicios de API
+│   │   ├── api/
+│   │   │   ├── vulnerabilities.ts
+│   │   │   ├── auth.ts
+│   │   │   ├── dashboards.ts
+│   │   │   └── ...
+│   │   └── index.ts
+│   │
+│   ├── types/                       # 📝 TypeScript Types
+│   │   ├── api.ts                   # Tipos generados desde OpenAPI
+│   │   ├── index.ts                 # Tipos personalizados
+│   │   ├── dashboard.ts
+│   │   └── ...
+│   │
+│   ├── config/                      # ⚙️ Configuración
+│   │   ├── constants.ts             # Constantes de la app
+│   │   └── site.ts                  # Configuración del sitio
+│   │
+│   └── styles/                      # 🎨 Estilos globales
+│       └── globals.css
+│
+├── __tests__/                       # 🧪 Tests unitarios
+│   ├── components/
+│   ├── hooks/
+│   └── utils/
+│
+├── e2e/                             # 🎬 Tests E2E con Playwright
+│   ├── business-flows/
+│   ├── features/
+│   ├── data-validation/
+│   └── filters-and-pagination/
+│
+├── public/                          # 📦 Assets estáticos
+│   ├── images/
+│   ├── icons/
+│   └── ...
+│
+├── package.json                     # 📋 Dependencias y scripts
+├── tsconfig.json                    # ⚙️ Configuración TypeScript
+├── tailwind.config.js               # 🎨 Configuración Tailwind
+├── next.config.js                   # ⚙️ Configuración Next.js
+├── playwright.config.ts             # 🎬 Configuración Playwright
+└── .env.example                     # ⚙️ Variables de entorno
 ```
 
-## 🔧 Configuration
+---
 
-### Environment Variables
+## ⚙️ Configuración del Entorno
 
-Create `.env.local` in the project root:
+### Variables de Entorno (`.env.local`)
 
 ```bash
-# API Configuration
+# ========== API CONFIGURATION ==========
 NEXT_PUBLIC_API_URL=http://localhost:8000
 
-# Optional: For production builds
+# ========== ANALYTICS (Opcional) ==========
 NEXT_PUBLIC_SENTRY_DSN=
 NEXT_PUBLIC_ANALYTICS_ID=
 
-# Optional: Feature flags
+# ========== FEATURE FLAGS (Opcional) ==========
 NEXT_PUBLIC_ENABLE_ADMIN=true
+NEXT_PUBLIC_ENABLE_AI_FEATURES=true
+NEXT_PUBLIC_MAINTENANCE_MODE=false
+
+# ========== SECURITY (Opcional) ==========
+NEXT_PUBLIC_CSP_HEADER=true
+NEXT_PUBLIC_SECURE_HEADERS=true
 ```
 
-See `.env.example` for all available options.
+Ver `.env.example` para opciones completas.
 
-## 🚀 Available Scripts
+---
+
+## 📚 Scripts Disponibles
+
+### Desarrollo
 
 ```bash
-# Development
-npm run dev              # Start dev server with Turbo
-npm run dev:webpack    # Start dev server with Webpack
+# Servidor de desarrollo con Turbo (recomendado)
+npm run dev
 
-# Production
-npm run build           # Build for production
-npm start               # Start production server
-npm run start:prodish   # Build and start locally
+# Servidor de desarrollo con Webpack
+npm run dev:webpack
 
-# Code Quality
-npm run lint           # Run ESLint and TypeScript check
-npm run lint:fix       # Fix linting issues
-npm run typecheck      # TypeScript type checking
-
-# Testing
-npm run test           # Run unit tests (watch mode)
-npm run test:run       # Run unit tests once
-npm run test:coverage  # Generate coverage report
-npm run test:e2e       # Run end-to-end tests
-npm run test:e2e:install # Install Playwright browsers
-
-# API Types
-npm run types:gen      # Generate types from OpenAPI schema
+# Verificación de tipos en tiempo real
+npm run typecheck:watch
 ```
 
-## 📚 Key Pages & Features
+### Producción
 
-### Public Pages
-- `/` - Landing/Home page
-- `/login` - User authentication
-- `/register` - User registration (if enabled)
+```bash
+# Compilar para producción
+npm run build
 
-### Authenticated Pages
-- `/dashboards/executive` - Executive dashboard with KPIs
-- `/dashboards/team` - Team performance metrics
-- `/dashboards/compliance` - Compliance status overview
-- `/modules/*` - Module management pages
-- `/admin/*` - Administration panel (admin only)
+# Iniciar servidor de producción
+npm start
 
-### Features
-- **OmniSearch** - Global search across all modules
-- **Dark Mode** - Toggle theme with theme switcher
-- **Responsive Design** - Mobile-friendly layout
-- **Real-time Updates** - Query caching and invalidation
-- **Type-safe API Calls** - Auto-generated API types
+# Build + Start en una sola línea
+npm run start:prodish
+```
+
+### Calidad de Código
+
+```bash
+# Linting y verificación de tipos
+npm run lint
+
+# Arreglar problemas de linting
+npm run lint:fix
+
+# Verificación de tipos solamente
+npm run typecheck
+
+# Análisis de dependencias muertas
+npm run knip
+```
+
+### Testing
+
+```bash
+# Tests unitarios (modo watch)
+npm run test
+
+# Tests unitarios (una sola ejecución)
+npm run test:run
+
+# Tests con reporte de cobertura
+npm run test:coverage
+
+# Tests E2E (Playwright)
+npm run test:e2e
+
+# Instalar navegadores de Playwright
+npm run test:e2e:install
+```
+
+### Utilidades
+
+```bash
+# Generar tipos desde OpenAPI del backend
+npm run types:gen
+
+# Ver análisis del bundle
+npm run analyze
+
+# Limpiar cache
+rm -rf .next && npm run build
+```
+
+---
+
+## 🎯 Páginas y Funcionalidades Principales
+
+### 🔐 Autenticación
+- **Página Login** - `/login` - Autenticación de usuarios
+- **Página Register** - `/register` - Registro de nuevos usuarios
+- **Password Reset** - Recuperación de contraseña
+- **Protección de rutas** - Middleware de autenticación
+
+### 📊 Dashboards (9 totales)
+| # | Nombre | Ruta | KPIs |
+|---|--------|------|------|
+| 1 | **Ejecutivo** | `/dashboards/executive` | CVSS, Críticas, Trends |
+| 2 | **Equipo** | `/dashboards/team` | Workload, Performance, SLA |
+| 3 | **Cumplimiento** | `/dashboards/compliance` | Compliance %, Audits |
+| 4 | **Analítica** | `/dashboards/analytics` | Trends, Patterns |
+
+### 🔍 Módulos Principales
+
+**Vulnerabilidades**
+- Listado con filtros avanzados
+- Vista detallada con historial
+- Triage y asignación
+- Bulk import/export
+
+**Cumplimiento**
+- Estado de regulaciones
+- Historial de auditorías
+- Validación automática
+- Reportes de cumplimiento
+
+**Iniciativas**
+- Seguimiento de proyectos
+- Hitos y entregas
+- Equipos y responsables
+
+**Reportes**
+- Generación PDF
+- Exportación Excel
+- Programados automáticos
+
+### 👨‍💼 Admin Panel
+- 👥 Gestión de usuarios
+- 🔑 Control de permisos
+- ⚙️ Configuración del sistema
+- 📊 Estadísticas y auditoría
+- 🔍 Búsqueda OmniSearch
+
+---
+
+## 🎨 Componentes Disponibles
+
+Usando **Shadcn UI** y **Radix UI**, tenemos acceso a:
+
+### Componentes de Formulario
+- `Button` - Botones con variantes
+- `Input` - Campos de texto
+- `Select` - Selecciones dropdown
+- `Checkbox` - Casillas de verificación
+- `Switch` - Interruptores toggle
+- `Textarea` - Campos de texto largo
+- `Popover` - Popups flotantes
+- `Dialog` - Modales
+
+### Componentes de Layout
+- `Card` - Contenedores estilizados
+- `Tabs` - Navegación por pestañas
+- `Accordion` - Contenido colapsable
+- `Separator` - Divisores visuales
+- `Badge` - Etiquetas
+- `Avatar` - Imágenes de usuario
+
+### Componentes de Datos
+- `Table` - Tablas interactivas
+- `Progress` - Barras de progreso
+- `Scroll Area` - Áreas scrolleables
+- `Tooltip` - Tooltips informativos
+
+---
 
 ## 🧪 Testing
 
-### Unit Tests
+### Tests Unitarios
 
 ```bash
-# Run all tests
+# Ejecutar tests
 npm run test
 
-# Run specific test file
-npm run test src/components/MyComponent.test.tsx
+# Tests específicos
+npm run test src/components/Button.test.tsx
 
-# Generate coverage report
+# Con coverage
 npm run test:coverage
 ```
 
-### End-to-End Tests
+### Tests E2E
 
 ```bash
-# Install Playwright browsers
+# Instalar navegadores
 npm run test:e2e:install
 
-# Run e2e tests
+# Ejecutar tests
 npm run test:e2e
 
-# Run specific test
-npx playwright test e2e/dashboards.spec.ts
+# Modo debug
+npx playwright test --debug
+
+# Modo UI
+npx playwright test --ui
 ```
 
-## 🔐 Security Features
+### Ejemplo de Test
 
-- **HTTPS/TLS** - Secure communication with backend
-- **CSRF Protection** - Token-based CSRF protection
-- **XSS Prevention** - React's built-in XSS protection
-- **CORS** - Proper CORS configuration
-- **Content Security Policy** - CSP headers in Next.js
-- **Secure Storage** - Tokens stored in httpOnly cookies
-- **Input Validation** - Zod schema validation
+```typescript
+import { render, screen } from '@testing-library/react';
+import { Button } from '@/components/ui/button';
 
-## 📊 Performance Optimization
+describe('Button Component', () => {
+  it('renders with text', () => {
+    render(<Button>Click me</Button>);
+    expect(screen.getByText('Click me')).toBeInTheDocument();
+  });
+});
+```
 
-- **Turbopack** - Fast build and dev server
-- **Code Splitting** - Automatic route-based splitting
-- **Image Optimization** - Next.js Image component
-- **CSS Optimization** - Tailwind CSS purging
-- **Bundle Analysis** - Tree-shaking and minification
-- **Caching** - TanStack Query for server state
-- **Lazy Loading** - Components and routes loaded on demand
+---
 
-## 🎨 Component Library
+## 🔄 Integración con API
 
-Uses Shadcn UI components built on Radix UI:
+### Cliente HTTP (Axios)
 
-- **Form Components** - Input, Textarea, Select, Checkbox
-- **Layout** - Card, Container, Grid, Flex
-- **Navigation** - Tabs, Menu, Breadcrumb
-- **Feedback** - Alert, Toast, Progress
-- **Dialogs** - Dialog, Popover, Tooltip, Sheet
-- **Data Display** - Table, List, Badge
-- **Icons** - Lucide React icons
+```typescript
+import { api } from '@/services/api';
+
+// GET
+const vulnerabilities = await api.vulnerabilities.list();
+
+// POST
+const newVuln = await api.vulnerabilities.create({
+  title: 'SQL Injection',
+  severity: 'high'
+});
+
+// PUT
+await api.vulnerabilities.update(id, { status: 'fixed' });
+
+// DELETE
+await api.vulnerabilities.delete(id);
+```
+
+### Con TanStack Query
+
+```typescript
+import { useQuery } from '@tanstack/react-query';
+
+export function VulnerabilityList() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['vulnerabilities'],
+    queryFn: () => api.vulnerabilities.list(),
+  });
+
+  if (isLoading) return <div>Cargando...</div>;
+  if (error) return <div>Error: {error.message}</div>;
+
+  return (
+    <div>
+      {data?.map(vuln => (
+        <VulnerabilityCard key={vuln.id} vulnerability={vuln} />
+      ))}
+    </div>
+  );
+}
+```
+
+---
+
+## 🌗 Dark Mode
+
+El proyecto soporta tema oscuro/claro automáticamente:
+
+```typescript
+import { useTheme } from 'next-themes';
+
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      🌙 / ☀️
+    </button>
+  );
+}
+```
+
+---
+
+## 🚀 Deployment
+
+### Vercel (Recomendado)
+
+```bash
+# 1. Push a GitHub
+git push origin main
+
+# 2. Conectar en Vercel y deploy automático
+# https://vercel.com/new
+
+# 3. Variables de entorno
+# NEXT_PUBLIC_API_URL=https://api.ejemplo.com
+```
+
+### Docker
+
+```bash
+# Build
+docker build -t appsec-frontend:prod --target runner .
+
+# Run
+docker run -p 3000:3000 \
+  -e NEXT_PUBLIC_API_URL=https://api.ejemplo.com \
+  appsec-frontend:prod
+```
+
+### Self-Hosted
+
+```bash
+# Build
+npm run build
+
+# Start
+npm start
+
+# Con PM2
+pm2 start npm --name "appsec-frontend" -- start
+```
+
+---
+
+## 🔐 Seguridad
+
+✅ **XSS Prevention** - Validación de entrada nativa de React
+✅ **CSRF Protection** - CORS y SameSite cookies
+✅ **Secure Storage** - Tokens en httpOnly cookies
+✅ **Content Security Policy** - Headers de seguridad
+✅ **Input Validation** - Zod schema validation
+✅ **Type Safety** - TypeScript en todo el código
+
+---
+
+## ⚡ Performance
+
+### Optimizaciones Aplicadas
+- ⚡ **Next.js Turbo** - Compilación ultrarrápida
+- 🎯 **Code Splitting** - Carga bajo demanda
+- 🖼️ **Image Optimization** - Imágenes responsive
+- 💾 **Caching** - Estrategias de cache con Query
+- 📦 **Bundle Analysis** - Tree-shaking automático
+
+### Métricas Web Vitals
+```bash
+# Analizar performance
+npm run build
+npm start
+
+# Con Lighthouse
+npm install -g lighthouse
+lighthouse http://localhost:3000
+```
+
+---
 
 ## 🤝 Contributing
 
-1. Create a feature branch: `git checkout -b feature/your-feature`
-2. Make changes and test: `npm run test`
-3. Lint your code: `npm run lint:fix`
-4. TypeScript check: `npm run typecheck`
-5. Commit: `git commit -m "feat: description"`
-6. Push and create a Pull Request
+### Empezar a Contribuir
 
-## 📖 Additional Documentation
+1. **Fork** el repositorio
+2. **Crea rama**: `git checkout -b feature/mi-feature`
+3. **Haz cambios** siguiendo estándares
+4. **Tests**: `npm run test:run`
+5. **Lint**: `npm run lint:fix`
+6. **Commit**: `git commit -m "feat: descripción"`
+7. **Push**: `git push origin feature/mi-feature`
+8. **Pull Request** con descripción
 
-- `docs/COMPONENTS.md` - Component library reference
-- `docs/API_INTEGRATION.md` - API integration guide
-- `docs/DEPLOYMENT.md` - Deployment instructions
-- `e2e/` - End-to-end test examples
+### Convención de Commits
 
-## 🌐 API Integration
+```
+<tipo>(<scope>): <descripción>
 
-The frontend communicates with the backend API via:
-
-1. **Axios HTTP Client** - Configured in `src/services/api.ts`
-2. **TanStack Query** - Server state management
-3. **OpenAPI Schema** - Auto-generated types from backend
-
-Regenerate types when backend API changes:
-
-```bash
-npm run types:gen
+<descripción detallada>
 ```
 
-## 🐳 Docker Deployment
+**Tipos:** `feat`, `fix`, `docs`, `style`, `refactor`, `test`
 
-### Development Image
+Ejemplos:
+- `feat(dashboard): agregar chart de vulnerabilidades`
+- `fix(auth): corregir bug en login`
+- `docs(readme): actualizar instrucciones`
 
+---
+
+## 🐛 Troubleshooting
+
+### API Connection
 ```bash
-docker-compose -f docker-compose.override.yml up
-```
-
-### Production Image
-
-```bash
-docker build -t appsec-frontend:prod --target runner .
-docker run -p 3000:3000 appsec-frontend:prod
-```
-
-## 📝 License
-
-Proprietary and Confidential
-
-## 🆘 Troubleshooting
-
-### API Connection Issues
-```bash
-# Check backend is running
+# Verificar backend está corriendo
 curl http://localhost:8000/docs
 
-# Update API URL in .env.local
+# Actualizar API URL en .env.local
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
 ### Build Errors
 ```bash
-# Clear Next.js cache
-rm -rf .next
-
-# Reinstall dependencies
-rm -rf node_modules package-lock.json
+# Limpiar cache
+rm -rf .next node_modules package-lock.json
 npm install
+npm run build
 ```
 
-### Type Generation Issues
+### Type Errors
 ```bash
-# Ensure backend OpenAPI endpoint is accessible
-curl http://localhost:8000/openapi.json
-
-# Regenerate types
+# Regenerar tipos
 npm run types:gen
+
+# Verificar tipos
+npm run typecheck
 ```
+
+---
+
+## 📚 Documentación Adicional
+
+- 📖 [Guía de Componentes](./docs/COMPONENTS.md)
+- 🔌 [Integración con API](./docs/API_INTEGRATION.md)
+- 🚀 [Guía de Deployment](./docs/DEPLOYMENT.md)
+- 🧪 [Testing Guide](./docs/TESTING.md)
+
+---
+
+## 📊 Estadísticas
+
+- 📁 **600+ Archivos** componentes y código
+- ⚛️ **100+ Componentes** React reutilizables
+- 📄 **50+ Páginas** y vistas
+- 🎨 **Completamente Responsivo** - Mobile, Tablet, Desktop
+- 🌗 **Full Dark Mode Support**
+
+---
+
+## 📝 Licencia
+
+Propiedad intelectual - Uso privado y confidencial
+
+---
+
+## 📞 Soporte
+
+Para reportar bugs o sugerir mejoras:
+- 🐛 Issues: Abre un issue en GitHub
+- 💬 Discussions: Participa en discussions
+
+---
+
+<div align="center">
+
+**Hecho con ❤️ para la Seguridad de Aplicaciones**
+
+[⬆ Volver al inicio](#-appsec-platform---frontend)
+
+</div>
